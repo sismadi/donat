@@ -21,16 +21,17 @@ var appLanding = {
   "ikonPos": "kb",
   "ikonOpasitas": 0.12,
   "tema": {"palet":"laut","font":"sans","sudut":"bulat","kartu":"bayangan"},
-  "hero": {"layout":"split"},
-  "gerak": {"latar":"geser","kartu":"angkat"},
+  /* hero.gen dan slides[].gen = ilustrasi gen.js "slug/varian/mode" (svg/gen.data.js). Slug website-builder: monitor, laptop, roda gigi, dokumen. */
+  "hero": {"layout":"foto","gen":"website-builder/0/scene","gelap":0.6,"tinggi":560,"tinggiPonsel":600},
+  "gerak": {"hero":"geser","latar":"geser","kartu":"angkat"},
   "nav": {
     "tautan": [["Fitur","fitur"],["Cara kerja","cara"],["Bukti","bukti"],["Contoh","katalog"],["Batasan","batas"],["Tanya jawab","faq"]],
     "tombol": ["Coba demo","https://app.donat.id/"]
   },
   "slides": [
-    {"kelas":"v0","art":"donat","ikonPos":"ka","pill":"Kerangka web DonatJS","judul":"Aplikasi web tanpa server, [[dan tanpa build step.]]","teks":"Tiga berkas, selesai, DonatJS merender antarmuka dari data JSON langsung di peramban. Tanpa npm, tanpa bundler, tanpa konfigurasi build. Satu aplikasi cukup index.html, config.js, dan satu berkas data.","tombol":[["Coba demo","https://app.donat.id/"],["Lihat cara kerja","#cara"]]},
-    {"kelas":"v1","art":"donat","ikonPos":"kb","pill":"Bisa diperiksa","judul":"Klaim di sini [[punya tautan buktinya.]]","teks":"Merek terdaftar, hak cipta tercatat, paten sederhana dalam proses. Kami tulis juga apa yang belum bisa dilakukan, supaya Anda tidak perlu menemukannya sendiri.","tombol":[["Lihat bukti","#bukti"],["Baca batasannya","#batas"]]},
-    {"kelas":"v2","art":"koin","ikonPos":"ki","pill":"Tiga jalur","judul":"Pakai, sesuaikan, atau [[pelajari sendiri.]]","teks":"Butuh aplikasi jadi? Coba di app.donat.id. Butuh yang disesuaikan? Ada jalur kustomisasi. Ingin merakit sendiri? Mulai dari kit dan materi belajar.","tombol":[["Coba aplikasi","https://app.donat.id/"],["Belajar dan membangun","https://learn.donat.id/"]]}
+    {"kelas":"v0","gen":"website-builder/1/scene","art":"donat","pill":"Kerangka web DonatJS","judul":"Aplikasi web tanpa server, [[dan tanpa build step.]]","teks":"Tiga berkas, selesai, DonatJS merender antarmuka dari data JSON langsung di peramban. Tanpa npm, tanpa bundler, tanpa konfigurasi build. Satu aplikasi cukup index.html, config.js, dan satu berkas data.","tombol":[["Coba demo","https://app.donat.id/"],["Lihat cara kerja","#cara"]]},
+    {"kelas":"v1","gen":"website-builder/2/scene","art":"donat","pill":"Bisa diperiksa","judul":"Klaim di sini [[punya tautan buktinya.]]","teks":"Merek terdaftar, hak cipta tercatat, paten sederhana dalam proses. Kami tulis juga apa yang belum bisa dilakukan, supaya Anda tidak perlu menemukannya sendiri.","tombol":[["Lihat bukti","#bukti"],["Baca batasannya","#batas"]]},
+    {"kelas":"v2","gen":"website-builder/3/scene","art":"koin","pill":"Tiga jalur","judul":"Pakai, sesuaikan, atau [[pelajari sendiri.]]","teks":"Butuh aplikasi jadi? Coba di app.donat.id. Butuh yang disesuaikan? Ada jalur kustomisasi. Ingin merakit sendiri? Mulai dari kit dan materi belajar.","tombol":[["Coba aplikasi","https://app.donat.id/"],["Belajar dan membangun","https://learn.donat.id/"]]}
   ],
   "bagian": [
 
@@ -94,3 +95,33 @@ var appLanding = {
   ],
   "footer": {"tautan":[["Aplikasi","https://app.donat.id/"],["Belajar","https://learn.donat.id/"],["Kit","https://kit.donat.id/"],["Kode di GitHub","https://github.com/sismadi/donatjs-kit"]]}
 };
+
+// Warna aksen per palet. laut = aksen asli aksen.js (navy, biru, emas, langit, hijau, indigo), maka kosong.
+// Palet lain: biru dan navy ikut tema (--pColor, --pDarkColor) agar benda ilustrasi hero senada.
+var appAksenPalet = {
+  laut: {},
+  hutan:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f2c14e", langit: "#4fb3bf", hijau: "#9bd36a", indigo: "#5b6fc9" },
+  senja:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#fcd34d", langit: "#38a3c4", hijau: "#5aa469", indigo: "#7c5cbf" },
+  anggur: { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f4c95d", langit: "#5bb5d9", hijau: "#58b28a", indigo: "#6366d1" },
+  batu:   { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f2b544", langit: "#4fa3d1", hijau: "#4fa57a", indigo: "#6b73c9" },
+  mawar:  { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f6c453", langit: "#4fb0c6", hijau: "#58b08a", indigo: "#7c6bd6" },
+  emas:   { biru: "var(--pColor)", navy: "var(--pDarkColor)", emas: "#f7d58b", langit: "#5fb3c9", hijau: "#6a9e5b", indigo: "#6b5b95" }
+};
+// Aksen dan latar gen.js (dibaca aksen.js). Sama dengan niaga supaya keluarga donat.id tampil seragam.
+var appAksen = {
+  // lapisan: false = tanpa lapisan gelap transparan di atas hero; bulat: false = tanpa bulatan transparan besar.
+  // warna dasar hero mengikuti tema (appLanding.tema.palet): --pColor ke --pDarkColor.
+  ilustrasi: { benda: "aksen", latar: ["var(--pColor)", "var(--pDarkColor)"], lapisan: 0.55, bulat: false, kilau: true },
+  // latar dari gen.js: pada = "body" atau selector; gen = "b-xxx" (prop) atau "slug/varian/mode" (scene); daftar = bergilir per elemen
+  latar: [
+    // body: donut chart besar berputar pelan di kanan atas, dan satu kecil di kanan bawah
+    { pada: "body", gen: "b-don", ukuran: 380, posisi: { kanan: -120, atas: -120 }, opasitas: 0.14, putar: 160 },
+    { pada: "body", gen: "b-don", ukuran: 120, posisi: { kanan: "6%", bawah: "8%" }, opasitas: 0.14 },
+    // hero: cincin donut chart di sudut kanan atas (depan: tampil di atas slide)
+    { pada: ".lp-slider", gen: "b-don", ukuran: 230, posisi: { kanan: -70, atas: -70 }, opasitas: 0.4, depan: true },
+    // kartu angka: bentuk bergilir per kartu
+    { pada: ".card.aksen", gen: ["b-gra", "b-don", "b-pie"], ukuran: 40, posisi: { kanan: 14, bawah: 8 }, opasitas: 0.55 }
+  ]
+};
+// pilih warna aksen sesuai palet aktif; palet tidak dikenal = aksen asli
+appAksen.warna = appAksenPalet[appLanding.tema.palet] || {};
